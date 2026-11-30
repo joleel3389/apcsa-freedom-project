@@ -226,9 +226,61 @@ func set_angular_speed(new_angular_speed):
 	angular_speed = new_angular_speed
 ```
 
-### xx/xx/xx: Godot from scratch L
+### 11/30/26: Godot from scratch L13-
 **Using [GDScript guide](https://gdquest.github.io/learn-gdscript/):**
 
+* Conditions can be used to run actions selectively. 
+    * If the condition is met, the code will be ran. If not, the code doesn't run at all.
+    * A condition evaluates to either true or false.
+    * Define a condition using the `if` keyword, with your condition, and ending with a colon, `:`.
+        * The `if` keyword can come with a complementary `else` keyword which will run when the condition is not met.
+* Indentations and colons, `:`, are important syntax in GDScript so the computer knows what instructions to use.
+* Comparisons are used within `if` statements. For example:
+    * `>` means "greater than"
+    * `<` means "less than"
+    * `==` means "equal to"
+    * `!=` means "not equal to"
+
+For example, the following code would prevent the variable `health` from going below 0 using the `if` keyword:
+```gdscript
+var health = 20
+
+func take_damage(amount):
+	health -= amount
+	if health < 0:
+		health = 0
+```
+
+* Multiplication is used for things such as exponential growth.
+    * Its operator is represented by the asterisk, `*`
+        * Likewise to `-=` and `+=`, we can also multiply and assign using `*=`
+
+For example, the following code would allow the player's `max_health` to increase exponentially every time they level up:
+```gdscript
+var level = 1
+var max_health = 100
+
+func level_up():
+	level += 1
+	max_health *= 1.1
+```
+
+In another example, if level is greater than "2", then the amount of damage taken decreases by 50%
+
+```gdscript
+var level = 3
+var health = 100
+var max_health = 100
+
+func take_damage(amount):
+	if level > 2:
+		amount *= 0.5
+		
+	health -= amount
+
+	if health < 0:
+		health = 0
+```
 
 <!-- 
 * Links you used today (websites, videos, etc)
