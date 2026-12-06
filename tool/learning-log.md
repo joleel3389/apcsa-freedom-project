@@ -226,7 +226,7 @@ func set_angular_speed(new_angular_speed):
 	angular_speed = new_angular_speed
 ```
 
-### 11/30/26: Godot from scratch L13-
+### 11/30/26: Godot from scratch L13-15
 **Using [GDScript guide](https://gdquest.github.io/learn-gdscript/):**
 
 * Conditions can be used to run actions selectively. 
@@ -280,6 +280,27 @@ func take_damage(amount):
 
 	if health < 0:
 		health = 0
+```
+
+* A vector is a quantity with a magnitude and direction.
+    * They are essential for video games.
+* 2D vectors are a common value type named `Vector2`, having a decimal for the x-coordinate and for the y-coordinate.
+    * Used for variables with sub-variables, such as `scale` or `position`.
+    * They use a *constructor function call*
+
+For example, the following code would increase both the x and y values of `scale` by 0.2 through a constructor function call.
+```godot
+func level_up():
+	level += 1
+	max_health *= 1.1
+	scale += Vector2(0.2,0.2)
+```
+
+Vectors don't always need to be used to do operators. In the below example, we can utilize them to reset/set values for our variables.
+```godot
+func reset_robot():
+	position = Vector2(0,0)
+	scale = Vector2(1.0,1.0)
 ```
 
 <!-- 
