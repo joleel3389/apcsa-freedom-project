@@ -303,6 +303,22 @@ func reset_robot():
 	scale = Vector2(1.0,1.0)
 ```
 
+### 12/7/26: Godot from scratch L16-
+**Using [GDScript guide](https://gdquest.github.io/learn-gdscript/):**
+
+* Loops are meant to repeat code
+    * `while` loops will repeat code until it meets a certain condition.
+        * If it runs infinitely, your application will freeze.
+            * This can happen if you forget to increment/decrement your `while` variable
+        * If you don't know how many times you want to loop something.
+
+For example, the following code allows the robot to move to the bottom of the board (within the board size):
+```godot
+func move_to_bottom():
+	while cell.y < board_size.y - 1:
+		cell.y += 1
+```
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
