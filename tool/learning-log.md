@@ -303,7 +303,7 @@ func reset_robot():
 	scale = Vector2(1.0,1.0)
 ```
 
-### 12/7/26: Godot from scratch L16-
+### 12/7/26: Godot from scratch L16-18
 **Using [GDScript guide](https://gdquest.github.io/learn-gdscript/):**
 
 * Loops are meant to repeat code
@@ -318,6 +318,66 @@ func move_to_bottom():
 	while cell.y < board_size.y - 1:
 		cell.y += 1
 ```
+
+* `for` loops take each value inside a list, store it into a required temporary variable, and execute the code in the loop once per value.
+    * Get rid of the infinite loop problem since they don't run forever.
+
+For example, this `for` loop creates the temporary variable `number` and prints it.
+```godot
+func run():
+    for number in range(3):
+        print(number)
+```
+
+Instead of a range, you can also use an array. In this case, the array equivalent would be `[0, 1, 2]`
+
+* The `range()` function create a list of numbers from `0` to `n - 1`
+    * Ex. `range(3)` creates a list of numbers [0, 1, 2]
+    * Starts with `0` 
+* You can assign each value of an array similar to Java/Javascript by using its index. 
+    * Ex. `element = array[0]` (given that both were previously declared)
+* Your `while` loop can be translated into a `for` loop most of the time.
+
+For example, this times with the `move_to_bottom()` function, we can make a `for` loop instead of a `while` loop.
+```godot
+var board_size = Vector2(5, 5)
+var cell = Vector2(2, 0)
+
+func move_to_bottom():
+	for position in range(board_size.y - 1):
+		cell.y += 1
+```
+
+Another good example of refactoring with a `for` loop is to repeat an action. So if we had this code:
+```godot
+func run():
+	jump(200, 0)
+	draw_rectangle(100, 100)
+
+	jump(200, 0)
+	draw_rectangle(100, 100)
+
+	jump(200, 0)
+	draw_rectangle(100, 100)
+```
+
+We can transform it into the following code to save space:
+```godot
+func run():
+	for num in range(3):
+		jump(200, 0)
+		draw_rectangle(100, 100)
+```
+
+* An array is defined to be a list of values, numbers or otherwise with a precise name in code.
+    * In a for loop, instead of the `range()` function you'd put your array list. 
+        * The code would work the same as long as your array is the same length as the range.
+    * They typically use this syntax: `[value1, value2, ...]`
+        * Values can be vectors, numbers, any value (can be mixed).
+    * You can create paths with arrays
+        * Ex. `var turtle_path = [Vector2(1,0), Vector2(1,1), Vector2(2,1), Vector2(3,1), Vector2(4,1), Vector2(5,1), Vector2(5,2), Vector2(5,3)]`
+
+
 
 <!-- 
 * Links you used today (websites, videos, etc)
