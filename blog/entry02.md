@@ -6,7 +6,7 @@
 
 ---
 
-Godot is my definite tool as of now, and I will continue learning Godot. For the past few weeks since my last blog, I've done lessons 6-18 using [GDScript guide](https://gdquest.github.io), which prominently includes concepts like delta, loops, vectors, and arrays.
+Godot is my definite tool as of now, and I will continue learning Godot. For the past few weeks since my last blog, I've done lessons 6-18 using [GDScript guide](https://gdquest.github.io), which prominently includes concepts like delta, vectors, loop, and arrays.
 
 The example below is a good example of the use of `delta`:
 
@@ -20,7 +20,7 @@ func _process(delta):
 
 Essentially `delta` is really just a time difference that varies each frame measured in seconds, ensuring consistent performance for everyone. It allows for time-dependent over frame-dependent functions.
 
-In this case, we use delta to ensure smooth movement when rotating our subject 0.05 radians and moving our subject 5 pixels per frame, given the meaning of `delta`.
+In this case, we use delta to ensure smooth movement when rotating our subject 0.05 radians and moving our subject 5 pixels EVERY frame, given the meaning of `delta`.
 
 img
 2D vectors are a common value type, such as `Vector2` which uses a constructor function call—taking in a decimal for the x-coordinate and for the y-coordinate. It's utilized for smooth movement and precision.
@@ -35,7 +35,43 @@ func level_up():
 ```
 
 img
+Loops are also useful in Godot, being similar to loops in other coding languages such as Java or Javascript. For example, `while` and `for` loops function similarly, with the both of them being interchangeable depending on the situation. These same loops can additionally be used to refactor reoccuring code.
 
+Take this code for instance:
+
+```godot
+func run():
+	jump(200, 0)
+	draw_rectangle(100, 100)
+
+	jump(200, 0)
+	draw_rectangle(100, 100)
+
+	jump(200, 0)
+	draw_rectangle(100, 100)
+```
+
+img
+The `jump()` and `draw_rectangle()` functions would run three  times successfully, but the code could easily be refactored and shortened to the following:
+
+```godot
+func run():
+	for num in range(3):
+		jump(200, 0)
+		draw_rectangle(100, 100)
+```
+
+The `range()` acts as an array, creating a list of numbers (starting at 0) with a length of its parameter. So, if `range()` had a parameter of 3 and was used in a loop like the one above, this means the loop will run 3 times. To the left of the range, there's room for a temporary loop variable which is required for a `for` loop. The loop above uses the temporary variable `num` within the range of 3.
+
+Arrays in Godot also function similarly to Java or JavaScript, using `[]` bracket syntax, and holding multiple values.
+
+For example, the following code sets up a list of vectors our subject, a turtle, can move to.
+
+```godot
+var turtle_path = [Vector2(1,0), Vector2(1,1), Vector2(2,1), Vector2(3,1), Vector2(4,1), Vector2(5,1), Vector2(5,2), Vector2(5,3)]
+```
+
+img
 ### Engineering Design Process
 
 ---
@@ -48,10 +84,10 @@ I've passed stage 1 of the engineering design process, which was to define the p
 
 Below are the skills I've learned while working on my blog.
 
-- text
-    - text
-- text
-    - text
+* Time management
+	* With other assignments on my plate, there were times I felt it was hard to push myself further to do more lessons at a time on [GDScript guide](https://gdquest.github.io/learn-gdscript/), but I inevitably had to dedicate some time to do way more than one lesson a week. Within the weeks I had the most stress and work to do, I ensured that I would finish at least 3 Godot lessons by Friday or Saturday every week instead of waiting till Sunday. I believe this was an efficient thing to do, as it prevented me from forgetting and procrastinating. Not only my personal deadlines, but by setting a reminder on my phone to remind me everyday, I ensured I never forgot to learn my tool.
+* Logical reasoning
+	* With prior coding background in other languages like Java or JavaScript, I used logic to deduct that the functionality of many concepts in Godot are very similar to popular coding languages (like the ones I knew). This was prominent with concepts like `for` and `while` loops, which had almost identical functionality or use. For instance, `for` loops would still need temporary variables, `while` loops make use of inquality operators, and both of the loops are interchangeable, with their personal advantages being universally the same.
 
 ### Next Steps
 
