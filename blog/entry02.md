@@ -22,7 +22,8 @@ Essentially `delta` is really just a time difference that varies each frame meas
 
 In this case, we use delta to ensure smooth movement when rotating our subject 0.05 radians and moving our subject 5 pixels EVERY frame, given the meaning of `delta`.
 
-img
+<img width="800" height="450" alt="2026-12-1916-08-14-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/9956245b-14cc-488e-bcd2-b64506755639" />
+
 2D vectors are a common value type, such as `Vector2` which uses a constructor function call—taking in a decimal for the x-coordinate and for the y-coordinate. It's utilized for smooth movement and precision.
 
 In the instance below, we can see that we can use `Vector2` to change the scale of our subject.
@@ -34,7 +35,8 @@ func level_up():
 	scale += Vector2(0.2,0.2)
 ```
 
-img
+<img width="800" height="450" alt="2026-12-1916-04-36-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/1b362c88-d911-4f0b-8cc8-199f38d7c596" />
+
 Loops are also useful in Godot, being similar to loops in other coding languages such as Java or Javascript. For example, `while` and `for` loops function similarly, with the both of them being interchangeable depending on the situation. These same loops can additionally be used to refactor reoccuring code.
 
 Take this code for instance:
@@ -51,7 +53,8 @@ func run():
 	draw_rectangle(100, 100)
 ```
 
-img
+<img width="800" height="450" alt="2026-12-1916-05-51-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/d0dd33a3-7618-4759-9ed0-2e105be57b06" />
+
 The `jump()` and `draw_rectangle()` functions would run three  times successfully, but the code could easily be refactored and shortened to the following:
 
 ```godot
@@ -71,7 +74,8 @@ For example, the following code sets up a list of vectors our subject, a turtle,
 var turtle_path = [Vector2(1,0), Vector2(1,1), Vector2(2,1), Vector2(3,1), Vector2(4,1), Vector2(5,1), Vector2(5,2), Vector2(5,3)]
 ```
 
-img
+<img width="800" height="450" alt="2026-12-1916-06-59-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/2dc2afd8-fc84-4629-96aa-a1328036b667" />
+
 ### Engineering Design Process
 
 ---
