@@ -22,7 +22,7 @@ Essentially `delta` is really just a time difference that varies each frame meas
 
 In this case, we use delta to ensure smooth movement when rotating our subject 0.05 radians and moving our subject 5 pixels EVERY frame, given the meaning of `delta`.
 
-<img width="800" height="450" alt="2026-12-1916-08-14-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/9956245b-14cc-488e-bcd2-b64506755639" />
+<img width="800" height="450" alt="2026-12-1916-04-36-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/92275fea-beb6-42c5-82a4-568bbae5665d" />
 
 2D vectors are a common value type, such as `Vector2` which uses a constructor function call—taking in a decimal for the x-coordinate and for the y-coordinate. It's utilized for smooth movement and precision.
 
@@ -35,7 +35,7 @@ func level_up():
 	scale += Vector2(0.2,0.2)
 ```
 
-<img width="800" height="450" alt="2026-12-1916-04-36-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/1b362c88-d911-4f0b-8cc8-199f38d7c596" />
+<img width="800" height="450" alt="2026-12-1916-05-51-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/965c8b3a-5a83-4f6d-a72b-cdfe29abe3b5" />
 
 Loops are also useful in Godot, being similar to loops in other coding languages such as Java or Javascript. For example, `while` and `for` loops function similarly, with the both of them being interchangeable depending on the situation. These same loops can additionally be used to refactor reoccuring code.
 
@@ -53,7 +53,7 @@ func run():
 	draw_rectangle(100, 100)
 ```
 
-<img width="800" height="450" alt="2026-12-1916-05-51-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/d0dd33a3-7618-4759-9ed0-2e105be57b06" />
+<img width="800" height="450" alt="2026-12-1916-06-59-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/5a96da74-5eaf-4737-bc5b-a2e849ce1a18" />
 
 The `jump()` and `draw_rectangle()` functions would run three  times successfully, but the code could easily be refactored and shortened to the following:
 
@@ -74,7 +74,7 @@ For example, the following code sets up a list of vectors our subject, a turtle,
 var turtle_path = [Vector2(1,0), Vector2(1,1), Vector2(2,1), Vector2(3,1), Vector2(4,1), Vector2(5,1), Vector2(5,2), Vector2(5,3)]
 ```
 
-<img width="800" height="450" alt="2026-12-1916-06-59-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/2dc2afd8-fc84-4629-96aa-a1328036b667" />
+<img width="800" height="450" alt="2026-12-1916-08-14-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/862fa166-397e-4abc-8be8-40d142a0d5db" />
 
 ### Engineering Design Process
 
