@@ -377,7 +377,42 @@ func run():
     * You can create paths with arrays
         * Ex. `var turtle_path = [Vector2(1,0), Vector2(1,1), Vector2(2,1), Vector2(3,1), Vector2(4,1), Vector2(5,1), Vector2(5,2), Vector2(5,3)]`
 
+### 12/21/26: Godot from scratch L19-
+**Using [GDScript guide](https://gdquest.github.io/learn-gdscript/):**
 
+* Iteration is to access each element of an array through a loop.
+    * Usually, an array is stored within a variable for easier access.
+* In a condition, the `in` keyworda llows you to check if a value exists in an array
+* An array's `append()` function adds a new value at the end of the array.
+    * Similar to "push" in JavaScript.
+    * This function only exists in arrays.
+
+For example, the following `for` loop goes through each coordinate in the `robot_path` array for the robot to move to:
+```godot
+var robot_path = [
+	Vector2(1, 0),
+	Vector2(1, 1),
+	Vector2(1, 2),
+	Vector2(2, 2),
+	Vector2(3, 2),
+	Vector2(4, 2),
+	Vector2(5, 2),
+]
+
+func run():
+	for path in robot_path:
+		robot.move_to(path)
+```
+
+In this other example, instead of only needing one parameter, we utilize two through an array:
+```godot
+var rectangle_sizes = [Vector2(200, 120), Vector2(140, 80), Vector2(80, 140), Vector2(200, 140)]
+
+func run():
+	for size in rectangle_sizes:
+		draw_rectangle(size.x, size.y)
+		jump(size.x, size.y)
+```
 
 <!-- 
 * Links you used today (websites, videos, etc)
