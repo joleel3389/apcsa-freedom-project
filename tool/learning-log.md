@@ -414,6 +414,33 @@ func run():
 		jump(size.x, size.y)
 ```
 
+* Strings are used to display textual information
+    * They are written wrapped in quotation marks, `"content"`
+    * They can be used in arrays, being useful for animation chaining
+
+For example, the following code is used to chain two jabs and one uppercut:
+```godot
+var combo = ["jab", "jab", "uppercut"]
+
+func run():
+	for move in combo:
+		play_animation(move)
+```
+
+* There are functions in Godot that make calculations before returning a value.
+    * It's best to store this value into a variable, given that it returns a new value, or to use the value right away
+* `lerp()` is a function that blends between two values.
+    * Takes in a start value, an end value, and a blend amount between `0.0` and `1.0`. 
+
+For example, the following code has an object move smoothly towards the mouse's x location:
+```godot
+func _process(delta):
+    position = lerp(position, get_local_mouse_position(), 2 * delta)
+```
+
+* For a non-built in function, you need to use the `return` keyword in your function.
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
