@@ -438,7 +438,42 @@ func _process(delta):
     position = lerp(position, get_local_mouse_position(), 2 * delta)
 ```
 
-* For a non-built in function, you need to use the `return` keyword in your function.
+* For a non-built in function to return a value, you need to use the `return` keyword in your function.
+* Functions that return nothing will start with the keyword `void`. If not, the function expects to return a value of the type declared.
+    * Similar to Java
+
+For example, this code would return the coordinates of a cell according to its real world coordinates which is set to (80,80) by default in this case.
+```godot
+var cell_size = Vector2(80, 80)
+
+func convert_to_world_coordinates(cell):
+	return cell * cell_size
+```
+
+* You can add or remove values from an array at any time.
+    * Allows you to build waiting lines of data or piles of data: queues and stacks
+        * Queue is when the first element you add to another array is the first one you remove of the original array. They are horizontal.
+        * Stack is when the last element you add to the original array is the first one you remove. Stacks are vertical.
+* The following functions only exist for arrays:
+    * `append()` adds values at the end of an array
+    * `pop_front()` removes values from the start of an array
+    * `pop_back()` removes the last value from an array
+* Array functions are called by writing `.functionName()` after an array's variable name.
+
+For example, the following code removes the first order from the `waiting_orders` array, then adds it to the `completed_orders` array:
+```godot
+var waiting_orders = [
+	"cheese sandwich",
+	"burger",
+	"toast",
+	"tomato soup",
+]
+var completed_orders = []
+
+func complete_current_order():
+	var order = waiting_orders.pop_front()
+	completed_orders.append(order)
+```
 
 
 <!-- 
